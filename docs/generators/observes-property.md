@@ -3,7 +3,7 @@ title: ObservesProperty
 description: Re-evaluate command CanExecute when properties change.
 ---
 ::: tip Languages
-This page is also available in [简体中文](/zh-cn/) and [日本語](/ja/).
+This page is also available in [简体中文](/zh-cn/generators/observes-property) and [日本語](/ja/generators/observes-property).
 :::
 
 
@@ -12,15 +12,22 @@ This page is also available in [简体中文](/zh-cn/) and [日本語](/ja/).
 Apply next to **`[DelegateCommand]`** or **`[AsyncDelegateCommand]`**. When any listed property changes, the generator wires logic so **`CanExecute`** is re-evaluated (mirrors Prism’s **`ObservesProperty`** behaviour).
 
 ```csharp
-[ObservableProperty]
-private bool _isValid;
+using Prism.SourceGenerators;
 
-[DelegateCommand(CanExecute = nameof(CanSubmit))]
-[ObservesProperty(nameof(IsValid))]
-private void Submit() { }
+public partial class FormViewModel : Prism.Mvvm.BindableBase
+{
+    [ObservableProperty] private bool _isValid;
+    [ObservableProperty] private bool _isBusy;
+
+    [DelegateCommand(CanExecute = nameof(CanSubmit))]
+    [ObservesProperty(nameof(IsValid), nameof(IsBusy))]
+    private void Submit() { }
+
+    private bool CanSubmit() => IsValid && !IsBusy;
+}
 ```
 
-Multiple properties: **`[ObservesProperty(nameof(A), nameof(B))]`** or repeat the attribute. Unknown property names → **PSG2004**.
+The unreleased generator accepts several `nameof` arguments, including properties generated in the same build. Repeating the attribute is also supported. Each distinct property is observed once. Unknown or unreadable properties report **PSG2004** and are omitted without losing other valid subscriptions.
 
 ## Related
 

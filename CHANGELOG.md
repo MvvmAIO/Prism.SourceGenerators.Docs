@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Explain trimming, dynamic setters, registration caching and nested type fixes in all three languages. Verify diagnostic IDs and severities before building the site.
+
 ### Added
 
 - **Ecosystem positioning** page (EN / 中文 / 日本語).

@@ -3,7 +3,7 @@ title: Architecture overview
 description: Repositories, shared generator project, and main generator entry points.
 ---
 ::: tip Languages
-This page is also available in [简体中文](/zh-cn/) and [日本語](/ja/).
+This page is also available in [简体中文](/zh-cn/architecture/overview) and [日本語](/ja/architecture/overview).
 :::
 
 

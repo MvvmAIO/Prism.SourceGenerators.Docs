@@ -21,7 +21,7 @@ using Prism.Dialogs;
 using Prism.Mvvm;
 using Prism.SourceGenerators;
 
-[DialogAware(Title = "Confirm")]
+[DialogAware]
 public partial class ConfirmViewModel : BindableBase
 {
     [DelegateCommand]
@@ -38,21 +38,25 @@ public partial class ConfirmViewModel : BindableBase
 - `CanCloseDialog` → `CanCloseDialogCore` (default `true`)
 - `OnDialogOpened` / `OnDialogClosed` → partial cores
 
+To prevent closing, add `private partial bool CanCloseDialogCore() => false;`. On Prism 8, the generator reuses an existing public `Title` or the property generated from an observable `_title` field. Otherwise `[DialogAware]` initializes `Title` to `string.Empty` unless you specify a title.
+
 ## `[FromDialogParameter]`
 
 Apply **`[FromDialogParameter]`** to an `[ObservableProperty]` field or partial property to read a typed value from `IDialogParameters` via `TryGetValue<T>` and assign it through the property setter before `OnDialogOpenedCore` is invoked.
 
 ```csharp
-[DialogAware(Title = "Confirm")]
+[DialogAware]
 public partial class ConfirmViewModel : BindableBase
 {
     [FromDialogParameter("message")]
     [ObservableProperty]
-    public partial string Message { get; set; } = "Default";
+    private string _message = "Default";
 }
 ```
 
-If the parameter is absent, the property retains its initial value. The key defaults to the property name when not specified.
+If the parameter is absent, the property is left unchanged. The key defaults to the property name when not specified.
+
+An explicit `Key` overrides the constructor argument. Empty and whitespace-only keys are errors.
 
 ## Diagnostics
 
@@ -62,6 +66,9 @@ If the parameter is absent, the property retains its initial value. The key defa
 | **PSG7103** | Attribute applied to a non-field/property member |
 | **PSG7104** | Member lacks `[ObservableProperty]` |
 | **PSG7105** | Key is empty |
+| **PSG7106** | Missing Prism dialog API |
+| **PSG7107** | On Prism 8, a conflicting `Title` on the current type prevents generation. Supply a public, readable instance property of type `string`. |
+| **PSG7011** | Hidden, inaccessible, static or init-only target. This binding is skipped. |
 
 ## Related
 
