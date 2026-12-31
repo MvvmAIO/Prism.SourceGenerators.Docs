@@ -3,20 +3,47 @@ title: Diagnostics reference
 description: PSG diagnostic IDs, severities, and fixes for MvvmAIO.Prism.SourceGenerators.
 ---
 ::: tip Languages
-This page is also available in [简体中文](/zh-cn/) and [日本語](/ja/).
+This page is also available in [简体中文](/zh-cn/diagnostics/reference) and [日本語](/ja/diagnostics/reference).
 :::
 
 
 # Diagnostics reference
 
-Compiler diagnostics are defined in **`Prism.SourceGenerators/Diagnostics/DiagnosticDescriptors.cs`** on **`master`**. Titles below match the **descriptor title**; see the compiler **message** for parameterised text.
+The following changes target the next release. See the generators and diagnostic descriptors under `Prism.SourceGenerators/` for messages and locations.
 
 ::: info Help link
 Descriptors point at the product README diagnostics section; **this page** is the preferred human index.
 
 :::
 
-## PSG0001–PSG0004 — `partial` requirements
+## New diagnostics (unreleased)
+
+| ID | Severity | Meaning |
+|---|---|---|
+| PSG0009 | Error | Containing type must be partial |
+| PSG1003 | Error | Invalid or conflicting command name (including notification members and change hooks) |
+| PSG1004 | Error | Invalid timeout or cancellation settings |
+| PSG1005 | Error | Synchronous command parameter is a non-nullable value type |
+| PSG1006 | Warning | An unconstrained synchronous command argument can be a non-nullable value type |
+| PSG4003 | Error | Named scoped registration unavailable |
+| PSG4004 | Error | Duplicate navigation/dialog view key or duplicate window key |
+| PSG4005 | Error | Open or inaccessible registration type |
+| PSG4006 | Error | Dialog view model or window violates Prism constraints |
+| PSG4007 | Error | Required Prism registration API missing |
+| PSG4008 | Error | Missing required ViewModelType |
+| PSG5002 | Error | Unsupported property shape or language version |
+| PSG5003 | Warning | Validation requires a public getter |
+| PSG5004 | Error | Incompatible notification or validation member |
+| PSG5005 | Error | Invalid or conflicting property name (including notification members and change hooks) |
+| PSG5006 | Warning | Invalid dependent property |
+| PSG5007 | Warning | Attribute cannot be forwarded |
+| PSG7009 | Error | Required Prism navigation API missing |
+| PSG7010 | Error | Invalid navigation target path |
+| PSG7011 | Warning | Binding is inaccessible, hidden or unwritable |
+| PSG7106 | Error | Required Prism dialog API missing |
+| PSG7107 | Error | Prism 8 dialog needs a compatible Title |
+
+## PSG0001–PSG0006 — `partial` requirements
 
 | ID | Severity | Title |
 |----|----------|-------|
@@ -27,7 +54,7 @@ Descriptors point at the product README diagnostics section; **this page** is th
 | **PSG0005** | Error | Class with `[BindableValidator]` must be partial |
 | **PSG0006** | Error | `[BindableValidator]` is only supported on classes |
 
-**Code fix:** **MakePartial** is available for **PSG0001–PSG0005** in the IDE (**Ctrl+.** / **Alt+Enter**).
+**Code fix:** **MakePartial** is available for **PSG0001–PSG0005, PSG0007–PSG0009** in the IDE (**Ctrl+.** / **Alt+Enter**).
 
 ## PSG1001–PSG1002 — command signatures
 
@@ -70,7 +97,7 @@ See [Container registration](/generators/container-registration).
 
 | ID | Severity | Title |
 |----|----------|-------|
-| **PSG5001** | Warning | `[NotifyDataErrorInfo]` requires `BindableValidator` base type |
+| **PSG5001** | Warning | `[NotifyDataErrorInfo]` requires `BindableValidator` or `[BindableValidator]` |
 
 `[NotifyDataErrorInfo]` is only effective when the containing type inherits from `BindableValidator` or is annotated with `[BindableValidator]`. Without it the generated setter will not call `ValidateProperty`. See [BindableValidator](/generators/bindable-validator).
 
@@ -98,7 +125,7 @@ See [NavigationAware](/generators/navigation-aware) and [DialogAware](/generator
 | ID | Severity | Title |
 |----|----------|-------|
 | **PSG7001** | Error | IRegionManager member not found |
-| **PSG7002** | Error | Region is required for `[NavigateCommand]` |
+| **PSG7002** | Error | Region is required for a navigation command or change handler |
 | **PSG7003** | Error | Target is required for `[NavigateCommand]` |
 | **PSG7004** | Error | `[NavigateOnChanged]` requires `[ObservableProperty]` |
 | **PSG7005** | Error | TargetMember is required for `[NavigateOnChanged]` |
@@ -138,3 +165,7 @@ See [DialogAware](/generators/dialog-aware).
 
 - [Generators overview](/generators/)
 - [Contributing](/contributing)
+
+## Fixing nested types
+
+In the next release, Fix All for missing `partial` on types updates siblings and shared containing classes together within the selected document, project or solution. A non-repeatable class attribute belongs on just one part. Remove any duplicate reported by CS0579.

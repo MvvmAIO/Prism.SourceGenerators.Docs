@@ -30,7 +30,7 @@ description: Prism MVVM 向けソースジェネレータ機能の索引。
 | [コンテナ登録](/ja/generators/container-registration) | **`Register*`**、**`RegisterForNavigation`**、**`RegisterDialog`**、**`IContainerRegistry`** 呼び出し生成。 |
 | [NavigationAware](/ja/generators/navigation-aware) | **`INavigationAware`** ライフサイクル；Prism 8 **`Prism.Regions`** / Prism 9 **`Prism.Navigation.Regions`**。 |
 | [DialogAware](/ja/generators/dialog-aware) | **`IDialogAware`**；Prism 8 **`Prism.Services.Dialogs`** / Prism 9 **`Prism.Dialogs`**。 |
-| [NavigateCommand (EN)](/generators/navigate-command) | **`IRegionManager.RequestNavigate`** コマンド生成（英語ドキュメント）。 |
+| [NavigateCommand](/ja/generators/navigate-command) | **`IRegionManager.RequestNavigate`** コマンドと **`NavigateOnChanged`** によるプロパティ変更ナビゲーション。 |
 | [ShowDialogCommand](/ja/generators/show-dialog-command) | **`IDialogService.ShowDialog`** を呼び出すコマンドを生成します。 |
 
 ## 診断
@@ -41,4 +41,4 @@ description: Prism MVVM 向けソースジェネレータ機能の索引。
 
 - [アーキテクチャ概要](/ja/architecture/overview)
 - [はじめに](/ja/getting-started)
-- [RFC: Navigation & Dialog — advanced contracts (EN)](/rfc/navigation-dialog-advanced)
+- [RFC: ナビゲーションとダイアログ — 高度な契約](/ja/rfc/navigation-dialog-advanced)

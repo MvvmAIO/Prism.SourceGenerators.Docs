@@ -5,7 +5,7 @@ description: Generate Prism INavigationAware members with partial hooks.
 
 # NavigationAware
 
-Apply **`[NavigationAware]`** to a **partial** class to emit **`INavigationAware`** members and optional **`OnNavigatedToCore`** / **`IsNavigationTargetCore`** / **`OnNavigatedFromCore`** hooks.
+Apply **`[NavigationAware]`** to a **partial** class to emit **`INavigationAware`** members and optional **`OnNavigatedToCore`** / **`OnNavigatedFromCore`** hooks.
 
 The generator runs when the compilation references a regions API:
 
@@ -31,12 +31,12 @@ public partial class DashboardViewModel : BindableBase
 }
 ```
 
-Override navigation reuse with **`private partial bool IsNavigationTargetCore(...)`** when the default `true` is not enough.
+The generated `IsNavigationTarget` returns `true` by default. To change the reuse policy, add `private partial bool IsNavigationTargetCore(NavigationContext navigationContext) => false;` to the view model. When only Prism.Core 9 is referenced, the generator implements `IRegionAware`.
 
 ## Generated members
 
 - `OnNavigatedTo` → calls `OnNavigatedToCore`
-- `IsNavigationTarget` → calls `IsNavigationTargetCore` (default `true` in generated partial)
+- `IsNavigationTarget` → `IsNavigationTargetCore`
 - `OnNavigatedFrom` → calls `OnNavigatedFromCore`
 
 ## `[FromNavigationParameter]`
@@ -49,15 +49,17 @@ public partial class DashboardViewModel : BindableBase
 {
     [FromNavigationParameter("userId")]
     [ObservableProperty]
-    public partial int UserId { get; set; }
+    private int _userId;
 
     [FromNavigationParameter]  // key defaults to "UserName"
     [ObservableProperty]
-    public partial string UserName { get; set; }
+    private string _userName = string.Empty;
 }
 ```
 
-If the parameter is absent, the property retains its initial value. The key defaults to the property name when not specified.
+If the parameter is absent, the property is left unchanged. The key defaults to the property name when not specified.
+
+An explicit `Key` overrides the constructor argument. Empty and whitespace-only keys are errors.
 
 ## Diagnostics
 
@@ -67,6 +69,8 @@ If the parameter is absent, the property retains its initial value. The key defa
 | **PSG7006** | Attribute applied to a non-field/property member |
 | **PSG7007** | Member lacks `[ObservableProperty]` |
 | **PSG7008** | Key is empty |
+| **PSG7009** | Missing Prism region API |
+| **PSG7011** | Hidden, inaccessible, static or init-only target. This binding is skipped. |
 
 ## Related
 

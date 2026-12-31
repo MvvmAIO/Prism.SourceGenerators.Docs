@@ -3,20 +3,47 @@ title: 诊断参考
 description: MvvmAIO.Prism.SourceGenerators 的 PSG 诊断 ID、严重级别与修复说明。
 ---
 ::: tip 语言 / Languages
-本页另有 [English](/) 和 [日本語](/ja/) 版本。
+本页另有 [English](/diagnostics/reference) 和 [日本語](/ja/diagnostics/reference) 版本。
 :::
 
 
 # 诊断参考
 
-编译器诊断定义在 **`master`** 分支的 **`Prism.SourceGenerators/Diagnostics/DiagnosticDescriptors.cs`**。下表 **标题** 与描述符 **Title** 一致；带占位符的完整说明以编译器 **message** 为准。
+本页包含下一版的变更。消息和定位见 `Prism.SourceGenerators/` 内各生成器与诊断描述符。
 
 ::: info 帮助链接
 描述符可能指向产品 README 的诊断小节；**本站本页** 推荐作为人工检索索引。
 
 :::
 
-## PSG0001–PSG0004 — 需要 `partial`
+## 新增诊断（未发布）
+
+| ID | Severity | 含义 |
+|---|---|---|
+| PSG0009 | Error | 外层类型必须为 partial |
+| PSG1003 | Error | 命令名无效或冲突（包括通知成员和属性变更钩子） |
+| PSG1004 | Error | 超时或取消设置无效 |
+| PSG1005 | Error | 同步命令参数不能用非可空值类型 |
+| PSG1006 | Warning | 同步命令的无约束泛型参数可能是非可空值类型 |
+| PSG4003 | Error | 不支持具名 Scoped 注册 |
+| PSG4004 | Error | 导航和对话视图共用键冲突，或窗口键冲突 |
+| PSG4005 | Error | 注册类型未封闭或不可访问 |
+| PSG4006 | Error | 对话框模型或窗口不满足 Prism 约束 |
+| PSG4007 | Error | 缺少 Prism 注册 API |
+| PSG4008 | Error | 缺少必填的 ViewModelType |
+| PSG5002 | Error | 属性声明或语言版本不受支持 |
+| PSG5003 | Warning | 验证要求公开 getter |
+| PSG5004 | Error | 通知或验证成员不兼容 |
+| PSG5005 | Error | 属性名无效或冲突（包括通知成员和属性变更钩子） |
+| PSG5006 | Warning | 依赖属性名无效 |
+| PSG5007 | Warning | 特性无法转发 |
+| PSG7009 | Error | 缺少 Prism 导航 API |
+| PSG7010 | Error | 导航目标路径无效 |
+| PSG7011 | Warning | 参数绑定不可见、被遮蔽或不可写 |
+| PSG7106 | Error | 缺少 Prism 对话框 API |
+| PSG7107 | Error | Prism 8 对话框的 Title 不兼容 |
+
+## PSG0001–PSG0006 — 需要 `partial`
 
 | ID | 严重级别 | Title（英文原文） |
 |----|----------|-------------------|
@@ -27,7 +54,7 @@ description: MvvmAIO.Prism.SourceGenerators 的 PSG 诊断 ID、严重级别与�
 | **PSG0005** | Error | Class with `[BindableValidator]` must be partial |
 | **PSG0006** | Error | `[BindableValidator]` is only supported on classes |
 
-**代码修复：** **PSG0001–PSG0005** 均可在 IDE 中使用 **MakePartial**（**Ctrl+.** / **Alt+Enter**）；自 v0.4.1 起 Code Fix 扩展覆盖 **PSG0005**。
+**代码修复：** **PSG0001–PSG0005, PSG0007–PSG0009** 均可在 IDE 中使用 **MakePartial**（**Ctrl+.** / **Alt+Enter**）；自 v0.4.1 起 Code Fix 扩展覆盖 **PSG0005**。
 
 ## PSG1001–PSG1002 — 命令方法签名
 
@@ -70,7 +97,7 @@ description: MvvmAIO.Prism.SourceGenerators 的 PSG 诊断 ID、严重级别与�
 
 | ID | 严重级别 | Title |
 |----|----------|-------|
-| **PSG5001** | Warning | `[NotifyDataErrorInfo]` requires `BindableValidator` base type |
+| **PSG5001** | Warning | `[NotifyDataErrorInfo]` requires `BindableValidator` or `[BindableValidator]` |
 
 `[NotifyDataErrorInfo]` 仅在类型继承自 `BindableValidator` 或使用了 `[BindableValidator]` 属性时才有效。否则生成的 setter 不会调用 `ValidateProperty`。详见 [BindableValidator](/zh-cn/generators/bindable-validator)。
 
@@ -89,15 +116,21 @@ description: MvvmAIO.Prism.SourceGenerators 的 PSG 诊断 ID、严重级别与�
 | **PSG0007** | Error | Class with `[NavigationAware]` must be partial |
 | **PSG0008** | Error | Class with `[DialogAware]` must be partial |
 
+**代码修复：** IDE 中提供 **MakePartial**。
+
+详见 [NavigationAware](/zh-cn/generators/navigation-aware) 和 [DialogAware](/zh-cn/generators/dialog-aware)。
+
 ## PSG7001–PSG7005 — 区域导航命令
 
 | ID | 严重级别 | Title |
 |----|----------|-------|
 | **PSG7001** | Error | IRegionManager member not found |
-| **PSG7002** | Error | Region is required for `[NavigateCommand]` |
+| **PSG7002** | Error | Region is required for a navigation command or change handler |
 | **PSG7003** | Error | Target is required for `[NavigateCommand]` |
 | **PSG7004** | Error | `[NavigateOnChanged]` requires `[ObservableProperty]` |
 | **PSG7005** | Error | TargetMember is required for `[NavigateOnChanged]` |
+
+参见 [NavigateCommand](/zh-cn/generators/navigate-command)。
 
 ## PSG7101–PSG7102 — 对话框服务命令
 
@@ -105,6 +138,8 @@ description: MvvmAIO.Prism.SourceGenerators 的 PSG 诊断 ID、严重级别与�
 |----|----------|-------|
 | **PSG7101** | Error | IDialogService member not found |
 | **PSG7102** | Error | Name is required for `[ShowDialogCommand]` |
+
+参见 [ShowDialogCommand](/zh-cn/generators/show-dialog-command)。
 
 ## PSG7006–PSG7008 — `[FromNavigationParameter]`
 
@@ -130,3 +165,7 @@ description: MvvmAIO.Prism.SourceGenerators 的 PSG 诊断 ID、严重级别与�
 
 - [源生成器总览](/zh-cn/generators/)
 - [贡献指南](/zh-cn/contributing)
+
+## 修复嵌套类型
+
+下一版中，对缺少 `partial` 的类型执行“全部修复”，会在所选文档、项目或解决方案内一并处理同级类型及共享外层类型。不可重复的类特性只应写在一个分部声明上。遇到 CS0579 时请删除重复特性。

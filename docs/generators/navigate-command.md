@@ -30,17 +30,26 @@ Generates **`GoDashboardCommand`** calling `_regionManager.RequestNavigate("Cont
 
 Optional attribute properties: **`CommandName`**, **`RegionManagerMember`**.
 
+A primary constructor parameter also works. The generated command calls the service directly and skips the marked method body. `GoAsync` produces `GoCommand`.
+
 ## NavigateOnChanged
 
 Apply to the same field or partial property as **`[ObservableProperty]`**:
 
 ```csharp
-[ObservableProperty]
-[NavigateOnChanged(Region = "Content", TargetMember = nameof(Key))]
-public partial NavigationItem SelectedItem { get; set; }
+public record NavigationItem(string Key);
+
+public partial class ShellViewModel
+{
+    [ObservableProperty]
+    [NavigateOnChanged(Region = "Content", TargetMember = nameof(NavigationItem.Key))]
+    private NavigationItem? _selectedItem;
+}
 ```
 
 Generates **`OnSelectedItemChanged`** that navigates when the property changes. **`TargetMember`** is evaluated on the new value (for example `Key`).
+
+Add this code to the same file as `ShellViewModel`. Use `"Child.Key"` for a nested path. The final member must be a readable `string` or `System.Uri`. A null value anywhere on the path skips navigation. The hook runs after assignment, before subsequent change notifications and command refreshes.
 
 ## Prism 8 vs Prism 9 regions
 
@@ -49,7 +58,7 @@ Generates **`OnSelectedItemChanged`** that navigates when the property changes. 
 | **9+** | `Prism.Navigation.Regions` (in **Prism.Core** for `IRegionManager`; `INavigationAware` may also come from the platform package) |
 | **8** | `Prism.Regions` (in **Prism.Wpf**, **Prism.Avalonia**, etc.—not in **Prism.Core** alone) |
 
-`[NavigationAware]` picks the namespace present in the compilation. Region navigation generators use the same resolution.
+Navigation commands use the actual `IRegionManager` contract. Prism.Core 9 is sufficient. No global using is required.
 
 ## Diagnostics
 
@@ -60,6 +69,9 @@ Generates **`OnSelectedItemChanged`** that navigates when the property changes. 
 | **PSG7003** | `[NavigateCommand]` missing `Target` |
 | **PSG7004** | `[NavigateOnChanged]` without `[ObservableProperty]` |
 | **PSG7005** | `[NavigateOnChanged]` missing `TargetMember` |
+| **PSG7009** | Missing region API |
+| **PSG7010** | Path is unreadable or has an unsupported result type |
+| **PSG1003** | Invalid or conflicting command name |
 
 ## Related
 

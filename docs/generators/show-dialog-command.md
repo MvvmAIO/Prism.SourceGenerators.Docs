@@ -31,6 +31,8 @@ public partial class MainViewModel : BindableBase
 
 Optional attribute properties: **`CommandName`**, **`DialogServiceMember`**.
 
+The synchronous command calls the service directly. The marked method body is skipped. A method named `OpenAsync` generates `OpenCommand` and the optional callback `OnOpenAsyncDialogClosed`. Both `Name` and `CommandName` leave the callback name unchanged. Give marked methods distinct names.
+
 ## Prism 8 vs Prism 9 dialogs
 
 | Prism | Dialog API namespace |
@@ -38,7 +40,7 @@ Optional attribute properties: **`CommandName`**, **`DialogServiceMember`**.
 | **9+** | `Prism.Dialogs` (**Prism.Core**); `RequestClose` is a **`DialogCloseListener`** property |
 | **8** | `Prism.Services.Dialogs` (platform assembly); `RequestClose` is an **`event`** |
 
-`[DialogAware]` and `[ShowDialogCommand]` resolve the namespace from referenced assemblies.
+The service may be an accessible field, readable property or primary constructor parameter. When both APIs are referenced, the service type determines the overload and `IDialogResult` namespace.
 
 ## Diagnostics
 
@@ -46,6 +48,8 @@ Optional attribute properties: **`CommandName`**, **`DialogServiceMember`**.
 |----|------|
 | **PSG7101** | No accessible `IDialogService` member |
 | **PSG7102** | `[ShowDialogCommand]` missing `Name` |
+| **PSG7106** | Missing dialog API |
+| **PSG1003** | Invalid or conflicting command or callback name |
 
 ## Related
 

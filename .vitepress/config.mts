@@ -1,11 +1,7 @@
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
-import { injectHreflang } from './hreflang'
+import { assertCompleteTranslations, injectHreflang } from './hreflang'
 import { readSiteMeta } from './site-meta.node'
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const docsRoot = path.resolve(__dirname, '../docs')
 const siteBuildMeta = readSiteMeta()
 
 const githubGenerator = 'https://github.com/MvvmAIO/Prism.SourceGenerators'
@@ -96,7 +92,7 @@ const zhCnSidebar = [
       { text: '容器注册', link: '/zh-cn/generators/container-registration' },
       { text: 'NavigationAware', link: '/zh-cn/generators/navigation-aware' },
       { text: 'DialogAware', link: '/zh-cn/generators/dialog-aware' },
-      { text: 'NavigateCommand (EN)', link: '/generators/navigate-command' },
+      { text: 'NavigateCommand', link: '/zh-cn/generators/navigate-command' },
       { text: 'ShowDialogCommand', link: '/zh-cn/generators/show-dialog-command' },
     ],
   },
@@ -139,7 +135,7 @@ const jaSidebar = [
       { text: 'コンテナ登録', link: '/ja/generators/container-registration' },
       { text: 'NavigationAware', link: '/ja/generators/navigation-aware' },
       { text: 'DialogAware', link: '/ja/generators/dialog-aware' },
-      { text: 'NavigateCommand (EN)', link: '/generators/navigate-command' },
+      { text: 'NavigateCommand', link: '/ja/generators/navigate-command' },
       { text: 'ShowDialogCommand', link: '/ja/generators/show-dialog-command' },
     ],
   },
@@ -185,7 +181,10 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: 'Prism.SourceGenerators' }],
     ['meta', { name: 'twitter:card', content: 'summary' }],
   ],
-  transformPageData(pageData) {
+  buildEnd({ pages }) {
+    assertCompleteTranslations(pages)
+  },
+  transformPageData(pageData, { siteConfig }) {
     const title =
       pageData.frontmatter.title ??
       pageData.title ??
@@ -201,7 +200,7 @@ export default defineConfig({
       ['meta', { name: 'twitter:title', content: title }],
       ['meta', { name: 'twitter:description', content: description }],
     )
-    injectHreflang(pageData, docsRoot)
+    injectHreflang(pageData, siteConfig.pages)
   },
   themeConfig: {
     logo: { text: 'Prism.SourceGenerators' },

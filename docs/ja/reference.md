@@ -3,13 +3,13 @@ title: 参考・リンク
 description: 外部リソース、本サイト内の案内、ビルドコマンド。
 ---
 ::: tip 言語 / Languages
-このページは [English](/) と [简体中文](/zh-cn/) でもご覧いただけます。
+このページは [English](/reference) と [简体中文](/zh-cn/reference) でもご覧いただけます。
 :::
 
 
 # 参考・リンク
 
-以下を本文とあわせて使ってください。**意味論・診断・アーキテクチャ**は本サイトのページを正とし、サードパーティのミラーは補助です。
+以下を **[メインナビゲーション](/ja/)** や本文とあわせて使ってください。**意味論・診断・アーキテクチャ**は本サイトのページを正とし、サードパーティのミラーは補助です。
 
 ## クイックリンク
 
@@ -53,13 +53,16 @@ Prism.Bcl.Commands/
 ```bash
 dotnet build Prism.SourceGenerators.slnx
 dotnet run --project build/_build.csproj -- --target Ci --configuration Release
+dotnet run --project build/_build.csproj -- --target Pack --configuration Release
 ```
+
+[Trusted Publishing](https://github.com/MvvmAIO/Prism.SourceGenerators/blob/master/docs/PUBLISHING.md)
 
 
 ## CI
 
 - **`.NET`** ワークフローバッジは **`master`** の健全性。
-- **`Tests`** バッジは直近の成功 / 失敗 / スキップ。
+- `Tests` バッジは master で最後に成功した実行の集計です。
 - **`.trx`** 成果物がアップロードされます。
 
 

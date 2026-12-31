@@ -3,33 +3,40 @@ title: BindableValidator
 description: 通过 [BindableValidator] 和 [NotifyDataErrorInfo] 生成 INotifyDataErrorInfo 验证支持。
 ---
 ::: tip 语言 / Languages
-本页另有 [English](/) 和 [日本語](/ja/) 版本。
+本页另有 [English](/generators/bindable-validator) 和 [日本語](/ja/generators/bindable-validator) 版本。
 :::
 
 
 # `[BindableValidator]` 与验证
+
+::: info 开发版本
+下文说明当前源码的行为。本轮新增的诊断与修复尚未发布。
+:::
 
 `BindableValidator` 是一个抽象基类，同时实现 **`INotifyPropertyChanged`** 和 **`INotifyDataErrorInfo`**，由 `System.ComponentModel.DataAnnotations` 提供支持。生成器提供两种接入方式。
 
 
 ## 方式 A — 直接继承 `BindableValidator`
 
-继承 `BindableValidator`，在属性上标注 `[ObservableProperty]` + `[NotifyDataErrorInfo]`。生成器会在每个 setter 中自动调用 `ValidateProperty(value, nameof(Property))`。
+继承 `BindableValidator`，在属性上标注 `[ObservableProperty]` + `[NotifyDataErrorInfo]`。生成器会在每个 setter 中自动调用 `ValidateProperty(this.Property, nameof(Property))`。
 
 ```csharp
+using Prism.SourceGenerators;
+using System.ComponentModel.DataAnnotations;
+
 public partial class LoginViewModel : BindableValidator
 {
     [ObservableProperty]
     [NotifyDataErrorInfo]
     [Required(ErrorMessage = "用户名不能为空。")]
     [MinLength(2, ErrorMessage = "至少 2 个字符。")]
-    public partial string Username { get; set; } = "";
+    private string _username = "";
 
     [ObservableProperty]
     [NotifyDataErrorInfo]
     [Required(ErrorMessage = "邮箱不能为空。")]
     [EmailAddress(ErrorMessage = "请输入有效的邮箱地址。")]
-    public partial string Email { get; set; } = "";
+    private string _email = "";
 }
 ```
 
@@ -38,12 +45,15 @@ public partial class LoginViewModel : BindableValidator
 
 对已有基类（或希望生成器自动接管一切）的类，标注 `[BindableValidator]`：
 
-- 若类型**无已声明的基类**（仅 `object`），生成的 partial 将继承 `BindableValidator`。
+- 未显式声明基类的普通类通常会继承 `BindableValidator`。显式声明 `: object` 或使用 record class 时，验证逻辑以内联方式生成。
 - 若类型**已有基类**，生成器将 `INotifyDataErrorInfo` 和验证辅助成员直接注入 partial，复用层次结构中已有的 `INotifyPropertyChanged`。
 
 类型须为 **`partial`**（**PSG0005**）。非 class 类型（struct、interface 等）会产生 **PSG0006**。
 
 ```csharp
+using Prism.SourceGenerators;
+using System.ComponentModel.DataAnnotations;
+
 [BindableValidator]
 public partial class ProfileViewModel
 {
@@ -51,7 +61,7 @@ public partial class ProfileViewModel
     [NotifyDataErrorInfo]
     [Required(ErrorMessage = "显示名称不能为空。")]
     [MaxLength(20, ErrorMessage = "最多 20 个字符。")]
-    public partial string DisplayName { get; set; } = "";
+    private string _displayName = "";
 
     [ObservableProperty]
     [NotifyDataErrorInfo]
@@ -72,19 +82,22 @@ public partial class ProfileViewModel : Prism.SourceGenerators.BindableValidator
 
 ## 类级别 `[NotifyDataErrorInfo]`
 
-将 `[NotifyDataErrorInfo]` 标注在**类**上，可一次性对该类所有生成属性启用验证：
+类级别的标记仅作用于本类声明且有公开 getter 的属性。派生类可以复用生成的验证方法，在派生类或单个属性上另行启用验证。getter 不公开时跳过验证并报告 **PSG5003**。
 
 ```csharp
+using Prism.SourceGenerators;
+using System.ComponentModel.DataAnnotations;
+
 [NotifyDataErrorInfo]
 public partial class RegisterViewModel : BindableValidator
 {
     [ObservableProperty]
     [Required]
-    public partial string Username { get; set; } = "";
+    private string _username = "";
 
     [ObservableProperty]
     [EmailAddress]
-    public partial string Email { get; set; } = "";
+    private string _email = "";
 }
 ```
 
@@ -100,7 +113,9 @@ public partial class RegisterViewModel : BindableValidator
 | `ClearErrors(name)` | 清除指定属性的错误。 |
 | `ClearAllErrors()` | 清除所有验证错误。 |
 | `GetErrors(name)` | 返回当前错误（`IEnumerable`）。 |
-| `HasErrors` | 存在任何属性错误时为 `true`。 |
+| `HasErrors` | 属性或对象级错误存在时为 `true`。 |
+
+每次验证都创建独立的 `ValidationContext`。整体验证先提交全部错误，再触发 `ErrorsChanged`。若订阅者清空错误，外层批次停止发送通知。`GetErrors(null)` 和 `GetErrors("")` 返回所有错误的只读快照。使用 `ClearErrors("")` 可仅清除对象级错误。
 
 
 ## DataAnnotations 转发
@@ -122,3 +137,9 @@ public partial class RegisterViewModel : BindableValidator
 - [ObservableProperty](/zh-cn/generators/observable-property)
 - [通知与转发](/zh-cn/generators/notifications)
 - [诊断参考](/zh-cn/diagnostics/reference)
+
+## 裁剪后的验证
+
+下一版中，继承模式和内联模式都保留运行时类型的公共属性，包括仅在派生类声明的属性。即使没有代码读取标有 `[Required]` 的公共属性，`ValidateAllProperties()` 仍能发现它。使用 `[NotifyDataErrorInfo]` 的生成 setter 也会读取 `[Display]` 来显示错误。
+
+自定义规则如果通过反射访问其他成员，需自行声明保留要求。请对实际发布产物做完整裁剪验证。.NET 8 和 .NET 10 测试覆盖内置验证路径，无法保证任意 NativeAOT 应用都兼容。

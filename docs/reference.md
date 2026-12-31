@@ -3,7 +3,7 @@ title: Reference and links
 description: External resources, repository layout, and build commands.
 ---
 ::: tip Languages
-This page is also available in [简体中文](/zh-cn/) and [日本語](/ja/).
+This page is also available in [简体中文](/zh-cn/reference) and [日本語](/ja/reference).
 :::
 
 
@@ -55,15 +55,16 @@ Typical local workflow from the **generator** repository root:
 ```bash
 dotnet build Prism.SourceGenerators.slnx
 dotnet run --project build/_build.csproj -- --target Ci --configuration Release
-dotnet run --project build/_build.csproj -- --target Pack --configuration Release --version 0.2.0
-dotnet run --project build/_build.csproj -- --target Publish --configuration Release --version 0.2.0 --nuget-api-key <NUGET_API_KEY>
+dotnet run --project build/_build.csproj -- --target Pack --configuration Release
 ```
+
+[Trusted Publishing](https://github.com/MvvmAIO/Prism.SourceGenerators/blob/master/docs/PUBLISHING.md)
 
 
 ## CI and quality signals
 
 - **`.NET`** workflow badge tracks latest pipeline status on **`master`**.
-- **`Tests`** badge reports pass/fail/skip counts from the latest run.
+- The `Tests` badge shows the last successful master run.
 - Workflows upload **`test-results`** (`.trx`) artifacts for detailed diagnostics.
 
 

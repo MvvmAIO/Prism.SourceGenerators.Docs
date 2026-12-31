@@ -3,13 +3,13 @@ title: 参考与链接
 description: 外部资源、本站内导航与生成器仓库常用命令。
 ---
 ::: tip 语言 / Languages
-本页另有 [English](/) 和 [日本語](/ja/) 版本。
+本页另有 [English](/reference) 和 [日本語](/ja/reference) 版本。
 :::
 
 
 # 参考与链接
 
-将下列资源与侧栏正文配合使用。**语义、诊断与架构**请以本站页面为准，第三方镜像仅作辅助。
+将下列资源与 **[主导航](/zh-cn/)** 及侧栏正文配合使用。**语义、诊断与架构**请以本站页面为准，第三方镜像仅作辅助。
 
 ## 快速链接
 
@@ -53,13 +53,16 @@ Prism.Bcl.Commands/
 ```bash
 dotnet build Prism.SourceGenerators.slnx
 dotnet run --project build/_build.csproj -- --target Ci --configuration Release
+dotnet run --project build/_build.csproj -- --target Pack --configuration Release
 ```
+
+[Trusted Publishing](https://github.com/MvvmAIO/Prism.SourceGenerators/blob/master/docs/PUBLISHING.md)
 
 
 ## CI 与质量信号
 
 - **`.NET`** 工作流徽章反映 **`master`** 流水线状态。
-- **`Tests`** 徽章展示通过 / 失败 / 跳过数量。
+- `Tests` 徽章显示 master 最近一次成功运行的统计。
 - 工作流上传 **`.trx`** 测试产物。
 
 

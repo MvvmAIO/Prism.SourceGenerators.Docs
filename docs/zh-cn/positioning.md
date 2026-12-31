@@ -20,10 +20,10 @@ description: MvvmAIO.Prism.SourceGenerators 与 CommunityToolkit.Mvvm、Prism �
 | 维度 | CommunityToolkit.Mvvm | 本包 |
 |------|----------------------|------|
 | 基类 | `ObservableObject` | `BindableBase` 或 `[BindableBase]` |
-| 命令 | `RelayCommand` | `DelegateCommand` / `AsyncDelegateCommand` |
-| Prism 集成 | 无 | `[Register]`、`[NavigationAware]`、`[DialogAware]` 等 |
+| 命令 | `RelayCommand` / `AsyncRelayCommand` | `DelegateCommand` / `AsyncDelegateCommand` |
+| Prism 集成 | 无 | `[Register]`、`[RegisterForNavigation]`、`[NavigationAware]`、`[DialogAware]` 等 |
 | 许可 | MIT | MIT |
-| partial 属性 | 支持 | 支持；**PSG6001** 可建议字段迁移为 partial 属性 |
+| partial 属性 | 支持（C# 14） | 支持（C# 13+）；**PSG6001** 可建议字段迁移为 partial 属性 |
 
 未使用 Prism 时选 **Toolkit**；已用 Prism 且希望 Toolkit 式体验时选 **本包**。
 
@@ -48,5 +48,5 @@ Prism 9+ 采用 **社区 / 商业** 双许可。官方曾描述面向付费档�
 ## 下一步
 
 - [快速开始](/zh-cn/getting-started)
-- [示例](/zh-cn/samples)
+- [示例](/zh-cn/samples)（Avalonia、WPF、MAUI ViewModel、Uno/WinUI 兼容性）
 - [源生成器总览](/zh-cn/generators/)

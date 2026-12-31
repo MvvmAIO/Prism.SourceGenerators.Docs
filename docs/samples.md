@@ -3,7 +3,7 @@ title: Samples
 description: Avalonia sample applications that consume MvvmAIO.Prism.SourceGenerators.
 ---
 ::: tip Languages
-This page is also available in [简体中文](/zh-cn/) and [日本語](/ja/).
+This page is also available in [简体中文](/zh-cn/samples) and [日本語](/ja/samples).
 :::
 
 

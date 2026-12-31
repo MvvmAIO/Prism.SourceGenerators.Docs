@@ -4,7 +4,7 @@ description: ソリューション、Nuke ターゲット、バッジ、テス�
 ---
 
 ::: tip 言語 / Languages
-このページは [English](/) と [简体中文](/zh-cn/) でもご覧いただけます。
+このページは [English](/build-and-ci) と [简体中文](/zh-cn/build-and-ci) でもご覧いただけます。
 :::
 
 # ビルドと CI
@@ -26,10 +26,8 @@ description: ソリューション、Nuke ターゲット、バッジ、テス�
 dotnet run --project build/_build.csproj -- --target Ci --configuration Release
 
 # NuGet パック
-dotnet run --project build/_build.csproj -- --target Pack --configuration Release --version 0.2.0
+dotnet run --project build/_build.csproj -- --target Pack --configuration Release
 
-# NuGet.org へ公開
-dotnet run --project build/_build.csproj -- --target Publish --configuration Release --version 0.2.0 --nuget-api-key <NUGET_API_KEY>
 ```
 
 ## ドキュメントサイト（本リポジトリ）
@@ -47,7 +45,7 @@ dotnet run --project build/_build.csproj -- --target Publish --configuration Rel
 ## CI のシグナル
 
 - README の **`.NET` ワークフローバッジ** は **`master`** の健全性。
-- **`Tests` バッジ** は直近の成功 / 失敗 / スキップ件数（`.github/badges/tests.json`）。
+- `Tests` バッジは master で最後に成功した実行の集計です。
 - ワークフローは **`test-results`**（`.trx`）をアップロード。
 
 ## 次へ

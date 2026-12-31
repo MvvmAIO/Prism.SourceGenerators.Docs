@@ -3,7 +3,7 @@ title: 架构总览
 description: 多仓库、共享生成器工程与主要生成入口。
 ---
 ::: tip 语言 / Languages
-本页另有 [English](/) 和 [日本語](/ja/) 版本。
+本页另有 [English](/architecture/overview) 和 [日本語](/ja/architecture/overview) 版本。
 :::
 
 

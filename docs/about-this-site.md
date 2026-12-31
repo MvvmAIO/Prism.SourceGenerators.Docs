@@ -3,7 +3,7 @@ title: About this documentation
 description: How this site relates to the GitHub README, Wiki, DeepWiki, and the product source.
 ---
 ::: tip Languages
-This page is also available in [简体中文](/zh-cn/) and [日本語](/ja/).
+This page is also available in [简体中文](/zh-cn/about-this-site) and [日本語](/ja/about-this-site).
 :::
 
 
@@ -25,7 +25,7 @@ When in doubt, **diagnostic titles and messages** in the **Prism.SourceGenerator
 
 ## Languages
 
-**English** pages under `docs/` are the default authoring language. **简体中文** (`zh-cn/`) and **日本語** (`ja/`) mirror the same information architecture—architecture, generators, diagnostics, build, samples, and reference—with full translated bodies for those sections. If a future page lands in English first, localized nav entries may point at the English file until a translation PR lands.
+Every documentation page is available in English, Simplified Chinese, and Japanese. Use the language menu to open the same topic in another language. English pages live under `docs/`; localized mirrors live under `docs/zh-cn/` and `docs/ja/` at matching relative paths.
 
 ## Contributing to docs
 

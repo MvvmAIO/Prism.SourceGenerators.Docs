@@ -3,20 +3,47 @@ title: 診断リファレンス
 description: MvvmAIO.Prism.SourceGenerators の PSG 診断 ID、深刻度、修正の手引き。
 ---
 ::: tip 言語 / Languages
-このページは [English](/) と [简体中文](/zh-cn/) でもご覧いただけます。
+このページは [English](/diagnostics/reference) と [简体中文](/zh-cn/diagnostics/reference) でもご覧いただけます。
 :::
 
 
 # 診断リファレンス
 
-コンパイラ診断は **`master`** の **`Prism.SourceGenerators/Diagnostics/DiagnosticDescriptors.cs`** で定義されています。下表の **Title** は記述子と一致します。プレースホルダを含む全文はコンパイラ **message** を参照してください。
+このページには次のリリースの変更を含みます。メッセージと報告位置は `Prism.SourceGenerators/` のジェネレーターと診断記述子を参照してください。
 
 ::: info ヘルプリンク
 記述子は製品 README の診断節を指す場合があります。**人間向けの索引としては本ページを推奨**します。
 
 :::
 
-## PSG0001–PSG0004 — `partial` が必要
+## 新しい診断（未リリース）
+
+| ID | Severity | 内容 |
+|---|---|---|
+| PSG0009 | Error | 外側の型に partial が必要です |
+| PSG1003 | Error | コマンド名が無効または重複（通知メンバーや変更フックとの競合を含む） |
+| PSG1004 | Error | タイムアウトまたはキャンセル設定が無効 |
+| PSG1005 | Error | 同期コマンドの引数が null 非許容の値型 |
+| PSG1006 | Warning | 同期コマンドの制約のない型引数は null 非許容の値型になり得ます |
+| PSG4003 | Error | 名前付き Scoped 登録は未対応 |
+| PSG4004 | Error | 遷移とダイアログで共有するビューキーまたはウィンドウキーが重複 |
+| PSG4005 | Error | 登録型がオープン型またはアクセス不可 |
+| PSG4006 | Error | ダイアログのモデルまたはウィンドウが Prism の制約に違反 |
+| PSG4007 | Error | Prism 登録 API が必要 |
+| PSG4008 | Error | 必須の ViewModelType が未指定 |
+| PSG5002 | Error | プロパティ宣言または言語バージョンが未対応 |
+| PSG5003 | Warning | 検証には public getter が必要 |
+| PSG5004 | Error | 通知または検証メンバーが非互換 |
+| PSG5005 | Error | プロパティ名が無効または重複（通知メンバーや変更フックとの競合を含む） |
+| PSG5006 | Warning | 依存プロパティが無効 |
+| PSG5007 | Warning | 属性を転送できません |
+| PSG7009 | Error | Prism ナビゲーション API が必要 |
+| PSG7010 | Error | 遷移先パスが無効 |
+| PSG7011 | Warning | パラメーターの書き込み不可または隠蔽 |
+| PSG7106 | Error | Prism ダイアログ API が必要 |
+| PSG7107 | Error | Prism 8 ダイアログの Title が非互換 |
+
+## PSG0001–PSG0006 — `partial` が必要
 
 | ID | 深刻度 | Title（英語原文） |
 |----|--------|-------------------|
@@ -27,7 +54,7 @@ description: MvvmAIO.Prism.SourceGenerators の PSG 診断 ID、深刻度、修�
 | **PSG0005** | Error | Class with `[BindableValidator]` must be partial |
 | **PSG0006** | Error | `[BindableValidator]` is only supported on classes |
 
-**コードフィックス：** **PSG0001–PSG0005** は IDE で **MakePartial**（**Ctrl+.** / **Alt+Enter**）。
+**コードフィックス：** **PSG0001–PSG0005, PSG0007–PSG0009** は IDE で **MakePartial**（**Ctrl+.** / **Alt+Enter**）。
 
 ## PSG1001–PSG1002 — コマンドメソッドのシグネチャ
 
@@ -70,7 +97,7 @@ description: MvvmAIO.Prism.SourceGenerators の PSG 診断 ID、深刻度、修�
 
 | ID | 深刻度 | Title |
 |----|--------|-------|
-| **PSG5001** | Warning | `[NotifyDataErrorInfo]` requires `BindableValidator` base type |
+| **PSG5001** | Warning | `[NotifyDataErrorInfo]` requires `BindableValidator` or `[BindableValidator]` |
 
 `[NotifyDataErrorInfo]` は型が `BindableValidator` を継承しているか、`[BindableValidator]` を付与している場合のみ有効です。そうでない場合、生成された setter は `ValidateProperty` を呼び出しません。詳細は [BindableValidator](/ja/generators/bindable-validator) を参照。
 
@@ -98,10 +125,12 @@ description: MvvmAIO.Prism.SourceGenerators の PSG 診断 ID、深刻度、修�
 | ID | 深刻度 | Title |
 |----|--------|-------|
 | **PSG7001** | Error | IRegionManager member not found |
-| **PSG7002** | Error | Region is required for `[NavigateCommand]` |
+| **PSG7002** | Error | Region is required for a navigation command or change handler |
 | **PSG7003** | Error | Target is required for `[NavigateCommand]` |
 | **PSG7004** | Error | `[NavigateOnChanged]` requires `[ObservableProperty]` |
 | **PSG7005** | Error | TargetMember is required for `[NavigateOnChanged]` |
+
+詳細は [NavigateCommand](/ja/generators/navigate-command)。
 
 ## PSG7101–PSG7102 — ダイアログサービスコマンド
 
@@ -109,6 +138,8 @@ description: MvvmAIO.Prism.SourceGenerators の PSG 診断 ID、深刻度、修�
 |----|--------|-------|
 | **PSG7101** | Error | IDialogService member not found |
 | **PSG7102** | Error | Name is required for `[ShowDialogCommand]` |
+
+詳細は [ShowDialogCommand](/ja/generators/show-dialog-command)。
 
 ## PSG7006–PSG7008 — `[FromNavigationParameter]`
 
@@ -134,3 +165,7 @@ description: MvvmAIO.Prism.SourceGenerators の PSG 診断 ID、深刻度、修�
 
 - [ジェネレータ概要](/ja/generators/)
 - [コントリビュート](/ja/contributing)
+
+## 入れ子の型の修正
+
+次のリリースでは、型の `partial` の付け忘れに「すべて修正」を適用すると、選択したドキュメント、プロジェクト、ソリューションの範囲で兄弟の型と共通の外側の型がまとめて修正されます。重複を許さないクラス属性は一つの部分宣言だけに付けてください。CS0579 が出たら重複した属性を削除してください。
