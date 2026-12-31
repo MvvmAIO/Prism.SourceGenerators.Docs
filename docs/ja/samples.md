@@ -3,7 +3,7 @@ title: サンプル
 description: MvvmAIO.Prism.SourceGenerators を使う Avalonia サンプル。
 ---
 ::: tip 言語 / Languages
-このページは [English](/) と [简体中文](/zh-cn/) でもご覧いただけます。
+このページは [English](/samples) と [简体中文](/zh-cn/samples) でもご覧いただけます。
 :::
 
 
@@ -14,16 +14,22 @@ description: MvvmAIO.Prism.SourceGenerators を使う Avalonia サンプル。
 | 観点 | メモ |
 |------|------|
 | **Prism 8** | **`AsyncDelegateCommand`** に **`MvvmAIO.Prism.Bcl.Commands`** が必要な例。 |
-| **Prism 9** | 組み込み非同期コマンド。**リージョン・ナビゲーション / ダイアログ**と **`[FromNavigationParameter]` / `[FromDialogParameter]`** のデモあり。 |
-| **Avalonia** | デモの UI スタック。ジェネレータの使い方は UI 非依存。 |
+| **Prism 9** | 組み込み非同期コマンド。**Navigation / Region / Dialog** ジェネレーターと型付きパラメーターバインドのエンドツーエンドデモ。 |
+| **Avalonia** | 完全な UI デモ（Prism 8 / Prism 9）。 |
+| **WPF** | 実行可能な最小限の `net8.0-windows` シェル（Windows CI）。 |
+| **.NET MAUI** | ヘッドレス ViewModel ライブラリー。`Prism.DryIoc.Maui` に組み込むもので、単体実行アプリではありません。 |
+| **Uno / WinUI** | `[NavigationAware]` を含むヘッドレス互換性ライブラリー。 |
 
-リポジトリをクローンし、その中のソリューションを開くと、**ObservableProperty**、**コマンド**、**登録**を端到端で追えます。
+リポジトリをクローンし、その中のソリューションを開くと、**ObservableProperty**、**コマンド**、**登録**、**Region ナビゲーション**、**ダイアログ**をエンドツーエンドで追えます。
 
 ## リポジトリ構成
 
 - **`Prism.SourceGenerators.Samples.slnx`** — Visual Studio **17.13+** または Rider で開く（`.slnx` 対応が必要）。
 - **`Prism.SourceGenerators.Samples.Prism8`** — ターゲット **`net8.0`**、Prism 8。**`AsyncDelegateCommand`** には **`MvvmAIO.Prism.Bcl.Commands`**。
-- **`Prism.SourceGenerators.Samples.Prism9`** — ターゲット **`net10.0`**、Prism 9。**Validation**、リージョン・ナビゲーション、確認ダイアログ、**`DashboardViewModel` / `ConfirmDialogViewModel` のパラメータ・バインディング**デモあり。
+- **`Prism.SourceGenerators.Samples.Prism9`** — ターゲット **`net10.0`**、Prism 9 の組み込み非同期コマンド。**Validation**、Region ナビゲーション、確認ダイアログ、**`[FromNavigationParameter]` / `[FromDialogParameter]`** デモ（`DashboardViewModel`、`ConfirmDialogViewModel`）があります。
+- **`Prism.SourceGenerators.Samples.Wpf`** — **`net8.0-windows`** WPF + Prism 9。
+- **`Prism.SourceGenerators.Samples.Maui`** — MAUI 統合用の **`net9.0`** ViewModel ライブラリー。
+- **`Prism.SourceGenerators.Samples.Uno`** — Uno / WinUI 互換性チェック用の **`net9.0`** ViewModel ライブラリー。
 
 ## ビルド
 

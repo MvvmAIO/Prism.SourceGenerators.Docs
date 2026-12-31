@@ -19,13 +19,13 @@ hero:
       link: /zh-cn/diagnostics/reference
 
 features:
-  - title: Observable
+  - title: 可观察属性
     details: 字段与 C# 13+ partial property 的 [ObservableProperty]，含 OnChanging / OnChanged 与 [NotifyPropertyChangedFor]。
-  - title: Commands
+  - title: 命令
     details: 从方法生成 [DelegateCommand] 与 [AsyncDelegateCommand]，包含 ValueTask 等异步形态。
-  - title: Registration
+  - title: 容器注册
     details: "[RegisterForNavigation]、[RegisterSingleton] 等特性生成 IContainerRegistry 注册代码。"
-  - title: Diagnostics
+  - title: 诊断
     details: PSG 诊断与代码修复（例如 MakePartial）。
 ---
 

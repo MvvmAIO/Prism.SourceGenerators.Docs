@@ -3,7 +3,7 @@ title: Roslyn 目标与 NuGet 包
 description: 为何存在多个 Roslyn* 工程，以及应用应引用哪些包。
 ---
 ::: tip 语言 / Languages
-本页另有 [English](/) 和 [日本語](/ja/) 版本。
+本页另有 [English](/architecture/roslyn-targeting) 和 [日本語](/ja/architecture/roslyn-targeting) 版本。
 :::
 
 
@@ -28,6 +28,14 @@ Roslyn 的 **公共 API** 与 **语言特性** 随编译器主版本演进。产
 
 - **`MvvmAIO.Prism.SourceGenerators`** — 分析器 + 生成器 + **MvvmAIO.Prism.Core**（特性）。
 - **`MvvmAIO.Prism.Bcl.Commands`** — 在 **Prism.Core 8.1.97** 上若需要 **`AsyncDelegateCommand`** 则可选；见 [诊断参考](/zh-cn/diagnostics/reference) 中的 **PSG3002** 与 [AsyncDelegateCommand](/zh-cn/generators/async-delegate-command)。
+
+下一版由 SDK 选择一份兼容的分析器。手工或项目 Core 引用优先。类库打包请保留运行时依赖。下游获得 Core 和 Annotations，直接引用主包才会激活生成器。可按以下设置禁用
+
+```xml
+<PropertyGroup>
+  <MvvmAIOPrismSourceGeneratorsImportAnalyzers>false</MvvmAIOPrismSourceGeneratorsImportAnalyzers>
+</PropertyGroup>
+```
 
 ## 下一步
 

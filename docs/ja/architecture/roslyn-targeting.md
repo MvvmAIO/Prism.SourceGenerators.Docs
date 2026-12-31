@@ -3,7 +3,7 @@ title: Roslyn ターゲットと NuGet
 description: Roslyn* プロジェクトが複数ある理由と、アプリが参照すべきパッケージ。
 ---
 ::: tip 言語 / Languages
-このページは [English](/) と [简体中文](/zh-cn/) でもご覧いただけます。
+このページは [English](/architecture/roslyn-targeting) と [简体中文](/zh-cn/architecture/roslyn-targeting) でもご覧いただけます。
 :::
 
 
@@ -28,6 +28,14 @@ Roslyn の **公開 API** と **言語機能** はコンパイラのメジャー
 
 - **`MvvmAIO.Prism.SourceGenerators`** — アナライザ + ジェネレータ + **MvvmAIO.Prism.Core**（属性）。
 - **`MvvmAIO.Prism.Bcl.Commands`** — **Prism.Core 8.1.97** で **`AsyncDelegateCommand`** が必要な場合に任意。[診断リファレンス](/ja/diagnostics/reference) の **PSG3002** と [AsyncDelegateCommand](/ja/generators/async-delegate-command) を参照。
+
+次のリリースでは SDK が互換性のあるアナライザーを 1 つ選びます。Core の明示参照またはプロジェクト参照を優先します。ライブラリは実行時依存関係を維持してください。下流には Core と Annotations が届き、直接参照時のみジェネレーターが動作します。無効化する設定は次のとおりです。
+
+```xml
+<PropertyGroup>
+  <MvvmAIOPrismSourceGeneratorsImportAnalyzers>false</MvvmAIOPrismSourceGeneratorsImportAnalyzers>
+</PropertyGroup>
+```
 
 ## 次へ
 

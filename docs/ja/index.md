@@ -19,14 +19,14 @@ hero:
       link: /ja/diagnostics/reference
 
 features:
-  - title: Observable
-    details: フィールド／C# 13+ partial property の [ObservableProperty] など。
-  - title: Commands
-    details: "[DelegateCommand] / [AsyncDelegateCommand]、ValueTask 対応。"
-  - title: Registration
-    details: IContainerRegistry 向け登録コードの生成。
-  - title: Diagnostics
-    details: PSG とコードフィックス（MakePartial など）。
+  - title: 監視可能プロパティ
+    details: フィールドと C# 13+ partial property 向けの [ObservableProperty]。OnChanging / OnChanged フックと [NotifyPropertyChangedFor] に対応。
+  - title: コマンド
+    details: メソッドから [DelegateCommand] と [AsyncDelegateCommand] を生成し、ValueTask もサポート。
+  - title: コンテナー登録
+    details: "[RegisterForNavigation] や [RegisterSingleton] などの属性から IContainerRegistry 登録コードを生成。"
+  - title: 診断
+    details: "ジェネレーターが案内できる場所では、PSG 診断にコード修正（例: MakePartial）を提供。"
 ---
 
 ::: tip 正典ドキュメント
@@ -46,14 +46,27 @@ features:
 | [診断リファレンス](/ja/diagnostics/reference) | **PSG** 一覧。 |
 | [アーキテクチャ概要](/ja/architecture/overview) | レイアウトと Roslyn マルチターゲット。 |
 | [ビルドと CI](/ja/build-and-ci) | slnx、Nuke。 |
-| [サンプル](/ja/samples) | **Prism.SourceGenerators.Samples**。 |
+| [サンプル](/ja/samples) | **Prism.SourceGenerators.Samples**（Avalonia、Prism 8/9）。 |
 
-## NuGet
+## リポジトリ構成
 
-- [**MvvmAIO.Prism.SourceGenerators**](https://www.nuget.org/packages/MvvmAIO.Prism.SourceGenerators)
-- [**MvvmAIO.Prism.Bcl.Commands**](https://www.nuget.org/packages/MvvmAIO.Prism.Bcl.Commands)
+- `Prism.SourceGenerators/` — 共有ジェネレーターロジック（`.shproj` / `.projitems`）。
+- `Prism.SourceGenerators.Core/` — アプリが参照し、ジェネレーターが認識する属性。
+- `Prism.SourceGenerators.Roslyn*` — NuGet 互換性のための Roslyn バージョン別コンパイルターゲット。
+- `Prism.Bcl.Commands/` — Prism 8 `AsyncDelegateCommand` 用のオプション互換パッケージ。
+- Avalonia サンプルアプリは別リポジトリ **[Prism.SourceGenerators.Samples](https://github.com/MvvmAIO/Prism.SourceGenerators.Samples)** にあります。
+
+## NuGet パッケージ
+
+| パッケージ | 役割 |
+|---------|------|
+| [**MvvmAIO.Prism.SourceGenerators**](https://www.nuget.org/packages/MvvmAIO.Prism.SourceGenerators) | コアソースジェネレーター: `ObservableProperty`、コマンド生成、コンテナー登録。 |
+| [**MvvmAIO.Prism.Bcl.Commands**](https://www.nuget.org/packages/MvvmAIO.Prism.Bcl.Commands) | Prism 8 `AsyncDelegateCommand` シナリオ向け互換パッケージ。 |
+
+![NuGet downloads](https://img.shields.io/nuget/dt/MvvmAIO.Prism.SourceGenerators?logo=nuget)
+![NuGet downloads BCL](https://img.shields.io/nuget/dt/MvvmAIO.Prism.Bcl.Commands?logo=nuget)
 
 ## その他（非正典）
 
-- [GitHub](https://github.com/MvvmAIO/Prism.SourceGenerators)
-- [DeepWiki](https://deepwiki.com/MvvmAIO/Prism.SourceGenerators) — 探索用。**詳細は本サイトを優先**。
+- **[GitHub リポジトリ](https://github.com/MvvmAIO/Prism.SourceGenerators)** — Issue、PR、CI。
+- **[DeepWiki](https://deepwiki.com/MvvmAIO/Prism.SourceGenerators)** — 探索用アウトライン。本サイトより古い、または異なる場合があります。

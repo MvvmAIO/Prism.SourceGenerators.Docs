@@ -3,7 +3,7 @@ title: 关于本站
 description: 本站与 README、GitHub Wiki、DeepWiki、示例仓库的关系。
 ---
 ::: tip 语言 / Languages
-本页另有 [English](/) 和 [日本語](/ja/) 版本。
+本页另有 [English](/about-this-site) 和 [日本語](/ja/about-this-site) 版本。
 :::
 
 
@@ -25,7 +25,7 @@ description: 本站与 README、GitHub Wiki、DeepWiki、示例仓库的关系�
 
 ## 语言
 
-**简体中文**与本站英文结构对齐（架构、生成器、诊断、构建等）。若某段尚未翻译，可使用 **[English](/)** 侧栏或站内搜索。
+每个文档页面都有英文、简体中文和日文版本。使用语言菜单可以切换到同一主题的其他语言版本。
 
 ## 参与文档
 

@@ -3,7 +3,7 @@ title: アーキテクチャ概要
 description: 複数リポジトリ、共有ジェネレータ、主要エントリポイント。
 ---
 ::: tip 言語 / Languages
-このページは [English](/) と [简体中文](/zh-cn/) でもご覧いただけます。
+このページは [English](/architecture/overview) と [简体中文](/zh-cn/architecture/overview) でもご覧いただけます。
 :::
 
 

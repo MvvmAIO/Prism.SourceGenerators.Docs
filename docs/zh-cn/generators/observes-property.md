@@ -3,7 +3,7 @@ title: ObservesProperty
 description: 属性变化时重新求值命令 CanExecute。
 ---
 ::: tip 语言 / Languages
-本页另有 [English](/) 和 [日本語](/ja/) 版本。
+本页另有 [English](/generators/observes-property) 和 [日本語](/ja/generators/observes-property) 版本。
 :::
 
 
@@ -12,15 +12,22 @@ description: 属性变化时重新求值命令 CanExecute。
 与 **`[DelegateCommand]`** 或 **`[AsyncDelegateCommand]`** 相邻使用。当所列任一属性变化时，生成器接线逻辑以重新求值 **`CanExecute`**（对齐 Prism **`ObservesProperty`** 行为）。
 
 ```csharp
-[ObservableProperty]
-private bool _isValid;
+using Prism.SourceGenerators;
 
-[DelegateCommand(CanExecute = nameof(CanSubmit))]
-[ObservesProperty(nameof(IsValid))]
-private void Submit() { }
+public partial class FormViewModel : Prism.Mvvm.BindableBase
+{
+    [ObservableProperty] private bool _isValid;
+    [ObservableProperty] private bool _isBusy;
+
+    [DelegateCommand(CanExecute = nameof(CanSubmit))]
+    [ObservesProperty(nameof(IsValid), nameof(IsBusy))]
+    private void Submit() { }
+
+    private bool CanSubmit() => IsValid && !IsBusy;
+}
 ```
 
-多个属性：**`[ObservesProperty(nameof(A), nameof(B))]`** 或重复该特性。未知属性名 → **PSG2004**。
+尚未发布的生成器支持多个 `nameof` 实参，包括同次生成的属性。也可以重复标注此特性。每个属性只会被观察一次。找不到或不可读取的属性会触发 **PSG2004**，其他有效订阅仍然保留。
 
 ## 相关
 

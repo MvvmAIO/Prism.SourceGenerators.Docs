@@ -30,7 +30,7 @@ description: Prism MVVM 源生成器功能索引。
 | [容器注册](/zh-cn/generators/container-registration) | **`Register*`**、**`RegisterForNavigation`**、**`RegisterDialog`**，生成 **`IContainerRegistry`** 调用。 |
 | [NavigationAware](/zh-cn/generators/navigation-aware) | **`INavigationAware`** 生命周期；Prism 8 **`Prism.Regions`** / Prism 9 **`Prism.Navigation.Regions`**。 |
 | [DialogAware](/zh-cn/generators/dialog-aware) | **`IDialogAware`**；Prism 8 **`Prism.Services.Dialogs`** / Prism 9 **`Prism.Dialogs`**。 |
-| [NavigateCommand](/generators/navigate-command) | **`IRegionManager.RequestNavigate`** 命令生成（英文文档）。 |
+| [NavigateCommand](/zh-cn/generators/navigate-command) | **`IRegionManager.RequestNavigate`** 命令与 **`NavigateOnChanged`** 属性变化导航。 |
 | [ShowDialogCommand](/zh-cn/generators/show-dialog-command) | 生成调用 **`IDialogService.ShowDialog`** 的命令。 |
 
 ## 诊断
@@ -41,4 +41,4 @@ description: Prism MVVM 源生成器功能索引。
 
 - [架构总览](/zh-cn/architecture/overview)
 - [快速开始](/zh-cn/getting-started)
-- [RFC：导航与对话框 — 高级契约（英文）](/rfc/navigation-dialog-advanced)
+- [RFC：导航与对话框——高级契约](/zh-cn/rfc/navigation-dialog-advanced)

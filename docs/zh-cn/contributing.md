@@ -3,7 +3,7 @@ title: 贡献指南
 description: 向生成器或本站文档贡献代码的方式。
 ---
 ::: tip 语言 / Languages
-本页另有 [English](/) 和 [日本語](/ja/) 版本。
+本页另有 [English](/contributing) 和 [日本語](/ja/contributing) 版本。
 :::
 
 
@@ -15,9 +15,10 @@ description: 向生成器或本站文档贡献代码的方式。
 
 ## 文档（本站）
 
-- 仓库：**[Prism.SourceGenerators.Docs](https://github.com/MvvmAIO/Prism.SourceGenerators.Docs)**  
-- 内容：**`docs/`** 下 Markdown、**`.vitepress/config.mts`** 导航、可选 **`.vitepress/theme/custom.css`**。  
-- 本地构建：在该仓库执行 **`dotnet run`**（参见该仓库 README）。
+- 仓库：**[Prism.SourceGenerators.Docs](https://github.com/MvvmAIO/Prism.SourceGenerators.Docs)**
+- 内容：**`docs/`** 下 Markdown、**`.vitepress/config.mts`** 导航、可选 **`.vitepress/theme/custom.css`**。
+- 本地构建使用文档站命令：先执行 **`npm ci`**，再执行 **`npm run docs:build`**。产品构建与 Nuke 命令属于生成器仓库，不属于本文档站。
+- 每个新文档页面都必须以相同的相对路径加入 `docs/`、`docs/zh-cn/` 和 `docs/ja/`。
 
 若修改了 **诊断 ID 或面向用户的提示文案**，请在同一产品 PR 中、或紧随其后更新 **[诊断参考](/zh-cn/diagnostics/reference)**，以保持本站与编译器输出一致。
 

@@ -4,7 +4,7 @@ description: 解决方案、Nuke 目标、徽章与测试产物。
 ---
 
 ::: tip 语言 / Languages
-本页另有 [English](/) 和 [日本語](/ja/) 版本。
+本页另有 [English](/build-and-ci) 和 [日本語](/ja/build-and-ci) 版本。
 :::
 
 # 构建与 CI
@@ -26,10 +26,8 @@ description: 解决方案、Nuke 目标、徽章与测试产物。
 dotnet run --project build/_build.csproj -- --target Ci --configuration Release
 
 # 打包 NuGet
-dotnet run --project build/_build.csproj -- --target Pack --configuration Release --version 0.2.0
+dotnet run --project build/_build.csproj -- --target Pack --configuration Release
 
-# 发布到 NuGet.org
-dotnet run --project build/_build.csproj -- --target Publish --configuration Release --version 0.2.0 --nuget-api-key <NUGET_API_KEY>
 ```
 
 ## 文档站（本站仓库）
@@ -47,7 +45,7 @@ dotnet run --project build/_build.csproj -- --target Publish --configuration Rel
 ## CI 信号
 
 - README 上的 **`.NET` 工作流徽章** 反映 **`master`** 流水线健康度。
-- **`Tests` 徽章** 展示最近一次运行的通过 / 失败 / 跳过数量（见生成器仓库 `.github/badges/tests.json`）。
+- `Tests` 徽章显示 master 最近一次成功运行的统计。
 - 工作流上传 **`test-results`**（`.trx`），便于在 IDE 或 trx 查看器中分析。
 
 ## 下一步

@@ -3,7 +3,7 @@ title: このサイトについて
 description: README、GitHub Wiki、DeepWiki、サンプルとの役割分担。
 ---
 ::: tip 言語 / Languages
-このページは [English](/) と [简体中文](/zh-cn/) でもご覧いただけます。
+このページは [English](/about-this-site) と [简体中文](/zh-cn/about-this-site) でもご覧いただけます。
 :::
 
 
@@ -25,7 +25,7 @@ description: README、GitHub Wiki、DeepWiki、サンプルとの役割分担。
 
 ## 言語
 
-**日本語**ページは英語版と同じ構成（アーキテクチャ、ジェネレータ、診断、ビルドなど）です。未訳は **[English](/)** を参照してください。
+すべてのページに英語、簡体字中国語、日本語の版があります。言語メニューから、同じトピックを別の言語で開けます。
 
 ## ドキュメントへの貢献
 
